@@ -1,0 +1,145 @@
+﻿@model LocalBazar.Models.ProductDetailsViewModel
+
+<style>
+    body {
+        background: #f2f3f5;
+        font-family: 'Poppins', 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .product-page {
+        max-width: 1100px;
+        margin: 40px auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 25px;
+        padding: 0 20px;
+    }
+
+    /* Product Card */
+    .product-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-header {
+        background: linear-gradient(135deg, #2196f3, #26c6da);
+        color: white;
+        padding: 18px 25px;
+        font-size: 1.6rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .product-image-wrapper {
+        width: 100%;
+        max-height: 450px; /* suitable height */
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f9fafb;
+    }
+
+    .product-image-wrapper img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain; /* keeps full image visible */
+        border-bottom: 1px solid #e4e6eb;
+        border-radius: 4px;
+    }
+
+    .product-body {
+        padding: 25px;
+    }
+
+    .product-desc {
+        color: #444;
+        line-height: 1.6;
+        font-size: 1.05rem;
+        margin-bottom: 20px;
+    }
+
+    .product-price {
+        background: linear-gradient(135deg, #00c853, #64dd17);
+        color: white;
+        display: inline-block;
+        padding: 10px 22px;
+        border-radius: 30px;
+        font-weight: bold;
+        font-size: 1.3rem;
+        box-shadow: 0 3px 8px rgba(0, 200, 83, 0.3);
+    }
+
+    /* Seller Profile Card (Compact) */
+    .seller-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .seller-profile-img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #d8dade;
+        margin-bottom: 12px;
+    }
+
+    .seller-name {
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: #4a148c;
+        margin-bottom: 4px;
+    }
+
+    .seller-phone {
+        color: #6a1b9a;
+        font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @@media (max-width: 900px) {
+        .product-page {
+            grid-template-columns: 1fr;
+        }
+
+        .product-image-wrapper {
+            max-height: 350px;
+        }
+    }
+</style>
+
+<div class="product-page">
+
+    <!-- Product Card -->
+    <div class="product-card">
+        <div class="product-header">@Model.Name</div>
+        <div class="product-image-wrapper">
+            <img src="@(Model.ImageUrl ?? "/Images/products/placeholder.png")" alt="Product Image" />
+        </div>
+        <div class="product-body">
+            <p class="product-desc">@Model.Description</p>
+            <div class="product-price">रू. @Model.Price</div>
+        </div>
+    </div>
+
+    <!-- Seller Card (Compact) -->
+    <div class="seller-card">
+        <img src="@Model.OwnerProfilePicture" alt="Seller Profile" class="seller-profile-img" />
+        <div class="seller-name">@Model.OwnerFullName</div>
+        <div class="seller-phone">📞 @Model.OwnerPhone</div>
+    </div>
+
+</div>

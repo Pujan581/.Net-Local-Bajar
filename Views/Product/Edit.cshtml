@@ -1,0 +1,104 @@
+﻿@model LocalBazar.Models.ViewModels.AddProductViewModel
+@{
+    Layout = "_Layout";
+}
+<h2>Edit Product</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" /> <!-- Add hidden field if your model has Id -->
+    
+    <div class="form-group">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Price</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Quantity</label>
+        <input asp-for="Quantity" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Category</label>
+        <select asp-for="CategoryId" class="form-control">
+            <option value="">-- Select Category --</option>
+            @if (ViewBag.Categories != null)
+            {
+                foreach (var c in ViewBag.Categories as IEnumerable<LocalBazar.Entities.ProductCategory>)
+                {
+                    <option value="@c.Id" selected="@(c.Id == Model.CategoryId)">
+                        @c.Name
+                    </option>                }
+            }
+        </select>
+
+
+        
+    </div>
+
+    <div class="form-group">
+        <label>Image</label>
+        <input asp-for="ImageFile" type="file" class="form-control" id="productImageInput"/>
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div>
+                <img id="cropperPreview" src="@Model.ImageUrl" style="max-width:100%;" />
+            </div>
+        }
+        else
+        {
+            <div>
+                <img id="cropperPreview" style="max-width:100%; display:none;" />
+            </div>
+        }
+    </div>
+
+    <link href="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.js"></script>
+
+    <script>
+let cropper;
+const input = document.getElementById('productImageInput');
+const preview = document.getElementById('cropperPreview');
+
+input.addEventListener('change', function(e){
+    const file = e.target.files[0];
+    if(file){
+        const url = URL.createObjectURL(file);
+        preview.src = url;
+        preview.style.display = 'block';
+
+        if(cropper) cropper.destroy();
+        cropper = new Cropper(preview, {
+            aspectRatio: 1,
+            viewMode: 1
+        });
+    }
+});
+
+document.querySelector('form').addEventListener('submit', function(e){
+    if(cropper){
+        e.preventDefault();
+        cropper.getCroppedCanvas().toBlob((blob) => {
+            const fileInput = document.getElementById('productImageInput');
+            const file = new File([blob], "cropped.png", { type: "image/png" });
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            fileInput.files = dataTransfer.files;
+            this.submit();
+        });
+    }
+});
+</script>
+
+    <button class="btn btn-success" type="submit">Update Product</button>
+</form>
